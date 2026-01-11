@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="./css/stayl.min.css"> <!-- SCSS dan kompilyatsiya qilingan CSS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  </link>
+</head>
+
+<body>
+  <div class="section">
+    <h1>Admin Panel</h1>
+
+    <!-- Ro'yxatdan o'tgan foydalanuvchilar -->
+    <h2>Ro'yxatdan o'tgan foydalanuvchilar</h2>
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>Foydalanuvchi (Login/Email)</th>
+          <th>Parol</th>
+          <th>To'liq ism</th>
+          <th>Telefon</th>
+          <th>Davlat</th>
+          <th>Amal</th>
+        </tr>
+      </thead>
+      <tbody id="usersList"></tbody>
+    </table>
+
+    <!-- Sayt baholari -->
+    <h2>Saytga qo'yilgan baholar</h2>
+    <table id="ratingsTable">
+      <thead>
+        <tr>
+          <th>Foydalanuvchi</th>
+          <th>Baho</th>
+          <th>Izoh</th>
+          <th>Sana</th>
+          <th>Amal</th>
+        </tr>
+      </thead>
+      <tbody id="ratingsList"></tbody>
+    </table>
+
+    <!-- Xato admin urinishlari -->
+    <h2>Xato admin parol urinishlari</h2>
+    <table id="attemptsTable">
+      <thead>
+        <tr>
+          <th>Foydalanuvchi</th>
+          <th>Sana</th>
+        </tr>
+      </thead>
+      <tbody id="attemptsList"></tbody>
+    </table>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='timer.html'">Orqaga</button>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='timer.html'">Orqaga</button>
+
+  <script src="./js/admin.js"></script> <!-- JS faylni bog'lang -->
+</body>
+
+</html>

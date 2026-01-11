@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer pro</title>
+  <link rel="stylesheet" href="./css/stayl.min.css"> <!-- SCSS dan kompilyatsiya qilingan CSS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  </link>
+</head>
+
+<body>
+
+  <!-- Qorong'u rejim tugmasi -->
+  <div id="darkModeToggle">🌙</div>
+
+  <!-- Foydalanuvchi ma'lumotlari va chiqish tugmasi -->
+  <div id="userInfo">Salom, <span id="usernameDisplay"></span> | <button id="logoutBtn"
+      class="secondary">Chiqish</button></div>
+
+  <!-- Asosiy konteyner -->
+  <div class="container" id="mainContainer">
+    <div class="card">
+      <h1>Vazifa Timer</h1>
+      <div class="current-task" id="currentTask">Vazifa tanlanmagan</div>
+      <svg class="progress-circle">
+        <circle cx="110" cy="110" r="100" fill="none" stroke="#eee" stroke-width="16" />
+        <circle cx="110" cy="110" r="100" fill="none" stroke="var(--primary)" stroke-width="16" stroke-dasharray="628"
+          stroke-dashoffset="628" id="progress" />
+      </svg>
+      <div class="timer-display" id="timer">00:00</div>
+      <div class="buttons">
+        <button id="startBtn">Boshlash</button>
+        <button id="pauseBtn" class="secondary">Pauza</button>
+        <button id="resetBtn" class="secondary">Tozalash</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Vazifalar</h1>
+      <div class="todo-input">
+        <input type="text" id="todoInput" placeholder="Yangi vazifa nomi..." />
+        <button id="addBtn">+</button>
+      </div>
+      <ul id="todoList"></ul>
+    </div>
+  </div>
+
+  <!-- Tugallanish oynasi -->
+  <div id="completionOverlay">
+    <span>🎉</span>
+    <div>Vazifa tugadi!</div>
+    <button id="okBtn">OK</button>
+  </div>
+
+  <!-- Baho berish oynasi -->
+  <div id="ratingOverlay">
+    <h2>Iltimos, saytga baho qo'ying!</h2>
+    <p>(Bu faqat bir marta so'raladi)</p>
+    <div class="stars" id="stars">
+      <span class="star-btn" data-value="1">★</span>
+      <span class="star-btn" data-value="2">★</span>
+      <span class="star-btn" data-value="3">★</span>
+      <span class="star-btn" data-value="4">★</span>
+      <span class="star-btn" data-value="5">★</span>
+    </div>
+    <textarea id="commentInput" placeholder="Izoh yozing (majburiy)..."></textarea>
+    <button id="submitRating">Yuborish</button>
+  </div>
+
+  <!-- Avtorizatsiya oynasi -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <h2 id="authTitle">Kirish</h2>
+
+      <div id="loginFields">
+        <input type="text" id="loginUsername" placeholder="Ismingiz yoki email" />
+        <input type="password" id="loginPassword" placeholder="Parol" />
+      </div>
+
+      <div id="signupFields" class="hidden">
+        <input type="text" id="fullName" placeholder="To'liq ismingiz" />
+        <input type="email" id="email" placeholder="Email" />
+        <input type="tel" id="phone" placeholder="Telefon raqami (+998...)" />
+        <select id="country">
+          <option value="">Davlatni tanlang</option>
+          <option value="Uzbekistan">🇺🇿 O‘zbekiston</option>
+          <option value="Russia">🇷🇺 Rossiya</option>
+          <option value="USA">🇺🇸 AQSh</option>
+          <option value="Kazakhstan">🇰🇿 Qozog‘iston</option>
+          <option value="Turkey">🇹🇷 Turkiya</option>
+          <option value="Germany">🇩🇪 Germaniya</option>
+          <option value="United Kingdom">🇬🇧 Buyuk Britaniya</option>
+          <option value="France">🇫🇷 Frantsiya</option>
+          <option value="Spain">🇪🇸 Ispaniya</option>
+        </select>
+      </div>
+
+      <input type="password" id="password" placeholder="Parol" />
+
+      <button id="authSubmit">Kirish</button>
+
+      <p style="margin-top:1rem;">
+        <strong id="toggleLink" style="cursor:pointer;color:var(--primary);">Ro'yxatdan o'tish</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer bilan admin panel tugmasi -->
+  <footer>
+    <button id="adminBtn">Admin panel</button>
+  </footer>
+
+  <!-- Ogohlantirish ovozi -->
+  <audio id="alarm" loop>
+    <source src="./radar_ios_7.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Foydalanuvchilar baholari</h1>
+    <div id="ratingsList" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem;"></div>
+  </div>
+
+  <script src="./js/script.js"></script><!-- Asosiy JavaScript fayli -->
+</body>
+
+</html>
